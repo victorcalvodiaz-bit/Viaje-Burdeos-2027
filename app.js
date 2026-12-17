@@ -41,7 +41,7 @@ const PLACES = [
   p:"Gratis", h:"Siempre accesible", dir:"Place des Quinconces, 33000 Bordeaux"},
  {n:"Mercado de los Capuchinos", cat:"gratis", lat:44.8321, lng:-0.5654, wiki:"fr:Marché_des_Capucins", q:"Marché des Capucins Bordeaux",
   d:"El mercado de la ciudad. Buen sitio para desayunar.",
-  p:"Entrada gratis", h:"Martes a viernes por la mañana (según el plan)", dir:"Marché des Capucins, Bordeaux"},
+  p:"Entrada gratis", h:"Martes a viernes por la mañana", dir:"Marché des Capucins, Bordeaux"},
  {n:"Casco histórico", cat:"gratis", lat:44.8400, lng:-0.5740, wiki:"en:Bordeaux,_Port_of_the_Moon", q:"Grosse Cloche Bordeaux",
   d:"Saint-Pierre, Saint-Michel, Chartrons, Grosse Cloche, exterior de la Porte Cailhau... Todo el centro es Patrimonio Mundial.",
   p:"Gratis", h:"Siempre accesible", dir:"Grosse Cloche, Bordeaux"},
@@ -109,7 +109,7 @@ const PLACES = [
   n.innerHTML = PAGES.map(([f,t]) => `<a href="${f}" class="${f===active?'on':''}">${t}</a>`).join('');
   b.prepend(n); b.prepend(h);
   const f = document.createElement('footer');
-  f.innerHTML = 'Viaje sin ánimo de lucro · hecho para organizar el viaje con amigos<br>Precios y horarios de 2026: verifica siempre el día de la visita<br>Fotos de Wikipedia / Wikimedia Commons';
+  f.innerHTML = 'Viaje a Burdeos 2027';
   b.appendChild(f);
 })();
 
@@ -175,7 +175,7 @@ function pintarLugares(idContenedor, cat){
         ${p.how ? `<p><b>Cómo llegar en transporte:</b> ${p.how}</p>` : ''}
         <div class="actions">
           <a class="btn" target="_blank" rel="noopener" href="${gdir(p.dir)}&travelmode=walking">Cómo llegar desde mi ubicación</a>
-          <a class="btn alt" target="_blank" rel="noopener" href="${gfind(p.dir)}">Fotos y reseñas en Google Maps</a>
+          <a class="btn alt" target="_blank" rel="noopener" href="${gfind(p.dir)}">Ver en Google Maps</a>
         </div>
       </div>`;
     cont.appendChild(el);

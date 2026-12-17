@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · Burdeos 2027</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="mapa.html" data-title="🗺️ Mapa" data-sub="Todos los sitios, para hacernos una idea de las distancias">
+<main>
+  <div class="leyenda">
+    <span><i style="background:#1d9a4b"></i>Gratis</span>
+    <span><i style="background:#d9a21b"></i>De pago</span>
+    <span><i style="background:#7b1e3a"></i>Hotel / parking (aprox.)</span>
+  </div>
+  <div id="map"></div>
+  <div class="aviso">Toca un marcador y pulsa «Cómo llegar». Las posiciones son aproximadas. Para el hotel y el parking exactos usa los botones de <a href="hospedaje.html">Hospedaje y parking</a>.</div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script>
+const map = L.map('map').setView([44.8415, -0.575], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+const pts = [];
+PLACES.filter(p => p.lat).forEach(p => {
+  const c = p.cat === 'gratis' ? '#1d9a4b' : '#d9a21b';
+  L.circleMarker([p.lat, p.lng], {radius:9, color:'#fff', weight:2, fillColor:c, fillOpacity:1}).addTo(map)
+   .bindPopup(`<b>${p.n}</b><br>${p.p}<br><a target="_blank" rel="noopener" href="${gdir(p.dir)}&travelmode=walking">Cómo llegar</a>`);
+  pts.push([p.lat, p.lng]);
+});
+L.circleMarker([HOTEL.lat, HOTEL.lng], {radius:11, color:'#fff', weight:2, fillColor:'#7b1e3a', fillOpacity:1}).addTo(map)
+ .bindPopup(`<b>Hotel / Q-Park Clemenceau (aprox.)</b><br><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/9CKVSYJ3paYCqich8?g_st=ic">Ubicación del hotel</a><br><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/wpFoSdhgW9GVPpCJ6?g_st=ic">Parking</a>`);
+pts.push([HOTEL.lat, HOTEL.lng]);
+map.fitBounds(pts, {padding:[30,30]});
+</script>
+</body>
+</html>
